@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101820" />
+    <title>Catur bareng Excel</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <p class="eyebrow">CHESS CLUB • LIVE</p>
+        <h1>Catur bareng Excel <span aria-hidden="true">♟</span></h1>
+        <p class="intro">Owner bermain sebagai putih. Satu pengunjung dapat mengambil kursi penantang; pengunjung lainnya menonton langsung.</p>
+      </header>
+
+      <section class="layout" aria-label="Pertandingan catur">
+        <div class="board-wrap">
+          <div class="player-label" id="black-player">Hitam · menunggu penantang</div>
+          <div class="board" id="board" role="grid" aria-label="Papan catur"></div>
+          <div class="player-label" id="white-player">Putih · owner</div>
+        </div>
+
+        <aside class="panel">
+          <section class="auth-panel">
+            <p class="eyebrow">AKUN</p>
+            <p id="auth-status" class="muted">Memuat konfigurasi…</p>
+            <button id="sign-in" class="button primary" type="button">Masuk dengan GitHub</button>
+            <button id="sign-out" class="button secondary hidden" type="button">Keluar</button>
+            <p id="user-uid" class="uid hidden"></p>
+          </section>
+
+          <section class="game-panel">
+            <p class="eyebrow">PERTANDINGAN</p>
+            <p id="game-status" class="game-status" aria-live="polite">Menunggu koneksi Firebase.</p>
+            <p id="turn-status" class="muted"></p>
+            <div class="controls">
+              <button id="join-game" class="button primary" type="button" disabled>Ambil kursi penantang</button>
+              <button id="new-game" class="button secondary hidden" type="button">Mulai game baru</button>
+              <button id="resign" class="button secondary hidden" type="button">Menyerah</button>
+              <button id="claim-draw" class="button secondary hidden" type="button">Klaim remis</button>
+              <button id="offer-draw" class="button secondary hidden" type="button">Tawarkan remis</button>
+              <div id="draw-response" class="draw-response hidden">
+                <span>Lawan menawarkan remis.</span>
+                <button id="accept-draw" class="button primary" type="button">Terima</button>
+                <button id="decline-draw" class="button secondary" type="button">Tolak</button>
+              </div>
+            </div>
+            <p id="error-message" class="error" role="alert"></p>
+          </section>
+
+          <section class="moves-panel">
+            <p class="eyebrow">LANGKAH</p>
+            <ol id="moves" class="moves" aria-label="Riwayat langkah"></ol>
+          </section>
+
+          <p class="fine-print">Aturan catur standar: langkah legal, rokade, en passant, promosi, skakmat, remis, dan menyerah. Tanpa jam pertandingan.</p>
+        </aside>
+      </section>
+
+      <dialog id="promotion-dialog" class="promotion-dialog">
+        <form method="dialog">
+          <p>Pilih bidak promosi</p>
+          <div class="promotion-options">
+            <button class="promotion-choice" value="q" aria-label="Menteri">♛</button>
+            <button class="promotion-choice" value="r" aria-label="Benteng">♜</button>
+            <button class="promotion-choice" value="b" aria-label="Gajah">♝</button>
+            <button class="promotion-choice" value="n" aria-label="Kuda">♞</button>
+          </div>
+        </form>
+      </dialog>
+
+      <footer>Game catur komunitas • Langkah dan papan disinkronkan secara langsung</footer>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
